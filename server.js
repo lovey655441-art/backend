@@ -71,9 +71,6 @@ try{
       res.status(500).json({message:"update failed",error:error.message});
     }
 });
-app.listen(PORT, () => {
-  console.log(`http://localhost:5000/ ${PORT} runing port`);
-})
 //delete api
 app.delete("/api/userDelete/:id", async(req,res)=>{
     try{
@@ -91,4 +88,7 @@ app.delete("/api/userDelete/:id", async(req,res)=>{
       console.log("delete api error:",err)
       res.status(500).json({message:"delete message faield",err:err.message})
     }
+})
+app.listen(PORT, () => {
+  console.log(`http://localhost:5000/ ${PORT} runing port`);
 })
